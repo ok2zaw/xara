@@ -346,7 +346,8 @@ impl TxFront for Station {
 impl Modem for Station {
     type Config = Config;
     type Session = Session;
-    const VERSION: &'static str = "VERSION VARA HF v4.9.0";
+    const PRODUCT: &'static str = "VARA HF";
+    const VERSION: &'static str = "VERSION VARA HF v4.9.3";
     const VIAS: bool = false;
     const KISS_RX_FOLLOWS_CLIENTS: bool = true;
     const CWID_GATEWAY: bool = true;

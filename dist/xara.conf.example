@@ -66,6 +66,11 @@
 #ptt = dtr:/dev/serial/by-id/usb-XXXX-if00
 
 ###
+# version number in the reply to VERSION (default 4.9.3 HF, 4.4.3 FM);
+# VarAC 17 refuses a modem older than 4.9.1
+#report-version = 4.9.3
+
+###
 # registered copy of VARA: full speed with other registered stations
 
 #registered

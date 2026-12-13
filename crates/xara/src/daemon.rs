@@ -66,6 +66,7 @@ struct Args {
     monitor: bool,
     monitor_frames: bool,
     heard: Vec<String>,
+    report_version: Option<String>,
 }
 
 fn finite(k: &str, v: &str) -> Result<f64, String> {
@@ -104,6 +105,7 @@ fn defaults() -> Args {
         monitor: false,
         monitor_frames: false,
         heard: Vec::new(),
+        report_version: None,
     }
 }
 
@@ -164,6 +166,13 @@ fn take(a: &mut Args, k: &str, mut v: impl FnMut() -> Result<String, String>) ->
         "--monitor" => a.monitor = true,
         "--monitor-frames" => a.monitor_frames = true,
         "--monitor-call" => a.heard.push(cli::call(&v()?)?),
+        "--report-version" => {
+            let ver = v()?;
+            if !station::valid_version(&ver) {
+                return Err(format!("--report-version: {ver} is not a version number like 4.9.3"));
+            }
+            a.report_version = Some(ver);
+        }
         #[cfg(feature = "registered")]
         "--registered" => a.registered = true,
         #[cfg(not(feature = "registered"))]
@@ -536,6 +545,9 @@ fn run(
         a.capture,
         a.playback
     ));
+    if let Some(v) = &a.report_version {
+        station::set_reported_version(v);
+    }
     match a.fm {
         Some(bw) => {
             let mut cfg = fm::Config::new(bw, &a.call);
@@ -987,6 +999,16 @@ mod tests {
 
     fn kv(p: &[(&str, &str)]) -> Pairs {
         p.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
+    }
+
+    #[test]
+    fn report_version_option() {
+        let base = "--call N2CALL --capture c --playback p";
+        assert_eq!(build(&argv(base), &Pairs::new()).unwrap().report_version, None);
+        let a = build(&argv(&format!("{base} --report-version 4.9.3")), &Pairs::new()).unwrap();
+        assert_eq!(a.report_version.as_deref(), Some("4.9.3"));
+        let bad = build(&argv(&format!("{base} --report-version v4.9.3")), &Pairs::new());
+        assert!(bad.is_err_and(|e| e.contains("--report-version")));
     }
 
     #[test]

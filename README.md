@@ -2,7 +2,8 @@
 
 a VARA-compatible modem for linux, macOS and Windows, with apps for
 iPhone/iPad and Android.
-tested against VARA HF 4.9.0 and FM 4.4.0.
+tested against VARA HF 4.9.0 and FM 4.4.0. It reports itself as
+VARA HF 4.9.3 / FM 4.4.3 (see --report-version).
 
 ## minimum config
 
@@ -184,6 +185,10 @@ see [android/README.md](android/README.md) for the details.
     --persistence P         KISS p-persistence
 
     --registered            registered speeds, for a user with a VARA licence
+
+    --report-version V      version number in the VERSION reply (default:
+                            4.9.3 for HF, 4.4.3 for FM), for clients that
+                            refuse an older modem
 
     --digi CALL             FM digipeat for CALL (default: off)
     --record PATH           record rx, tx and PTT to FLAC (or WAV if .wav)

@@ -378,7 +378,8 @@ impl TxFront for Station {
 impl Modem for Station {
     type Config = fm::Config;
     type Session = fm::Session;
-    const VERSION: &'static str = "VERSION VARA FM v4.4.0";
+    const PRODUCT: &'static str = "VARA FM";
+    const VERSION: &'static str = "VERSION VARA FM v4.4.3";
     const VIAS: bool = true;
     const KISS_RX_FOLLOWS_CLIENTS: bool = false;
     const CWID_GATEWAY: bool = false;

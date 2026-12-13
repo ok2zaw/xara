@@ -34,6 +34,7 @@ impl Tuner {
 
 pub struct Tnc<M: Modem> {
     station: M,
+    version: &'static str,
     host: Host,
     kiss: Option<KissServer>,
     echo: bool,
@@ -96,6 +97,7 @@ impl<M: Modem> Tnc<M> {
     pub fn new(station: M, host: Host) -> Self {
         Self {
             alive_at: station.now() + ALIVE_EVERY,
+            version: crate::station::version_line::<M>(),
             station,
             host,
             kiss: None,
@@ -554,7 +556,7 @@ impl<M: Modem> Tnc<M> {
                 return;
             }
             Command::Version => {
-                self.say(Response::Version(M::VERSION));
+                self.say(Response::Version(self.version));
                 return;
             }
         };

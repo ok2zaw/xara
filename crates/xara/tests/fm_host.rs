@@ -43,7 +43,7 @@ fn fm_command_differences() {
     let mut c = lab.attach(0);
     lab.run_until(0.1, |_| false);
     assert_eq!(first_line(&mut lab, &mut c, "MYCALL N0CALL"), "OK");
-    assert_eq!(first_line(&mut lab, &mut c, "VERSION"), "VERSION VARA FM v4.4.0");
+    assert_eq!(first_line(&mut lab, &mut c, "VERSION"), "VERSION VARA FM v4.4.3");
     for l in ["BW2300", "BW500", "CWID ON", "GATEWAY N0CALL", "CONNECT N0CALL N1CALL VIA", "CONNECT N0CALL"] {
         assert_eq!(first_line(&mut lab, &mut c, l), "WRONG", "{l}");
     }

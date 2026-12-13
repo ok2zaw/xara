@@ -130,9 +130,34 @@ impl<S: Arq> Common<S> {
     }
 }
 
+/// The version number xara gives in its VERSION reply, when set with --report-version.
+/// Clients such as VarAC refuse a modem whose version is older than they require.
+static REPORTED_VERSION: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+
+/// A version number of digits and dots, such as 4.9.3.
+pub fn valid_version(v: &str) -> bool {
+    let parts: Vec<&str> = v.split('.').collect();
+    (2..=4).contains(&parts.len()) && parts.iter().all(|p| !p.is_empty() && p.len() <= 4 && p.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// Sets the version number for the VERSION reply. Only the first call counts.
+pub fn set_reported_version(v: &str) {
+    let _ = REPORTED_VERSION.set(v.to_string());
+}
+
+/// The VERSION reply for modem M: VARA's own form, "VERSION VARA HF v4.9.3".
+pub fn version_line<M: Modem>() -> &'static str {
+    match REPORTED_VERSION.get() {
+        Some(v) => Box::leak(format!("VERSION {} v{v}", M::PRODUCT).into_boxed_str()),
+        None => M::VERSION,
+    }
+}
+
 pub trait Modem {
     type Config: HostConfig;
     type Session: Arq<Config = Self::Config>;
+    /// The product name in the VERSION reply, "VARA HF" or "VARA FM".
+    const PRODUCT: &'static str;
     const VERSION: &'static str;
     const VIAS: bool;
     const KISS_RX_FOLLOWS_CLIENTS: bool;
@@ -264,6 +289,21 @@ pub trait Modem {
         c.listen_on = on;
         if let Some(l) = c.listen.clone() {
             self.apply(l);
+        }
+    }
+}
+
+#[cfg(test)]
+mod version_tests {
+    use super::valid_version;
+
+    #[test]
+    fn version_numbers() {
+        for ok in ["4.9.3", "4.4.3", "4.10", "5.0.0.1"] {
+            assert!(valid_version(ok), "{ok}");
+        }
+        for bad in ["", "4", "4.9.", "v4.9.3", "4.9.3 registered", "4..3", "4.9.3\r", "1.2.3.4.5"] {
+            assert!(!valid_version(bad), "{bad}");
         }
     }
 }

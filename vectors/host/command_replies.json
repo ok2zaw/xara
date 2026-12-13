@@ -408,12 +408,12 @@
   {
    "sent": "VERSION\r",
    "state": "idle",
-   "replies": ["VERSION VARA HF v4.9.0"]
+   "replies": ["VERSION VARA HF v4.9.3"]
   },
   {
    "sent": "VERSION\r\n",
    "state": "idle",
-   "replies": ["VERSION VARA HF v4.9.0"]
+   "replies": ["VERSION VARA HF v4.9.3"]
   },
   {
    "sent": "WINLINK SESSION\r",
@@ -423,7 +423,7 @@
   {
    "sent": "\r",
    "state": "idle",
-   "replies": ["VERSION VARA HF v4.9.0", "WRONG"]
+   "replies": ["VERSION VARA HF v4.9.3", "WRONG"]
   },
   {
    "sent": "listen on\r",
@@ -583,7 +583,7 @@
   {
    "sent": "VERSION\r",
    "state": "linked",
-   "replies": ["VERSION VARA HF v4.9.0"]
+   "replies": ["VERSION VARA HF v4.9.3"]
   },
   {
    "sent": "WINLINK SESSION\r",

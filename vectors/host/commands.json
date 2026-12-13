@@ -7,7 +7,7 @@
   {
    "state": "idle",
    "line": "VERSION",
-   "expect": ["VERSION VARA HF v4.9.0"]
+   "expect": ["VERSION VARA HF v4.9.3"]
   },
   {
    "state": "idle",
@@ -257,7 +257,7 @@
   {
    "state": "linked",
    "line": "VERSION",
-   "expect": ["VERSION VARA HF v4.9.0"]
+   "expect": ["VERSION VARA HF v4.9.3"]
   },
   {
    "state": "linked",

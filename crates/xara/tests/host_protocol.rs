@@ -51,9 +51,9 @@ fn idle_replies_match_vectors() {
 fn command_line_framing() {
     let (mut lab, mut c) = solo();
     assert!(ask(&mut lab, &mut c, b"VERSION\n", 1).is_empty());
-    assert_eq!(ask(&mut lab, &mut c, b"\r", 1), ["VERSION VARA HF v4.9.0"]);
+    assert_eq!(ask(&mut lab, &mut c, b"\r", 1), ["VERSION VARA HF v4.9.3"]);
     assert_eq!(ask(&mut lab, &mut c, b"\r", 1), ["WRONG"]);
-    assert_eq!(ask(&mut lab, &mut c, b"VERSION\r\n", 1), ["VERSION VARA HF v4.9.0"]);
+    assert_eq!(ask(&mut lab, &mut c, b"VERSION\r\n", 1), ["VERSION VARA HF v4.9.3"]);
     assert_eq!(ask(&mut lab, &mut c, b"LISTEN ON\nVERSION\r", 1), ["WRONG"]);
     assert_eq!(ask(&mut lab, &mut c, b"CLEANTXBUFFER\r", 1), ["CLEANTXBUFFER BUFFEREMPTY"]);
     c.write(b"hello");
@@ -295,7 +295,7 @@ fn one_client_per_port_and_drop_resets() {
     for addr in [lab.tnc[0].host().cmd_addr, lab.tnc[0].host().data_addr] {
         assert!(turned_away(addr));
     }
-    assert_eq!(ask(&mut lab, &mut a, b"VERSION\r", 1), ["VERSION VARA HF v4.9.0"]);
+    assert_eq!(ask(&mut lab, &mut a, b"VERSION\r", 1), ["VERSION VARA HF v4.9.3"]);
 
     b.write(b"queued before the link");
     link(&mut lab, &mut a, &mut b);
