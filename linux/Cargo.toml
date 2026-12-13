@@ -2,7 +2,7 @@
 # crates/xara-ffi as the Windows, Mac, iOS and Android apps do, with a window.
 [package]
 name = "xara-linux"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.85"
 publish = false

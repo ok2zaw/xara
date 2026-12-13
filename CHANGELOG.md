@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- VERSION now answers VARA HF 4.9.3 / VARA FM 4.4.3 (was 4.9.0 / 4.4.0):
+  VarAC 17 disconnects from a modem older than 4.9.1, and 4.9.3 / 4.4.3
+  keep the legacy on-air format xara speaks. `--report-version V` (or
+  `report-version = V` in the config file) sets the number by hand
+
 ## 0.2.0
 
 - VARA FM autotune, the asking side: ten record 0 frames at drives from -30 to
