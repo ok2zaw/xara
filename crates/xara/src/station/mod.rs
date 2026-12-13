@@ -137,7 +137,8 @@ static REPORTED_VERSION: std::sync::OnceLock<String> = std::sync::OnceLock::new(
 /// A version number of digits and dots, such as 4.9.3.
 pub fn valid_version(v: &str) -> bool {
     let parts: Vec<&str> = v.split('.').collect();
-    (2..=4).contains(&parts.len()) && parts.iter().all(|p| !p.is_empty() && p.len() <= 4 && p.bytes().all(|b| b.is_ascii_digit()))
+    (2..=4).contains(&parts.len())
+        && parts.iter().all(|p| !p.is_empty() && p.len() <= 4 && p.bytes().all(|b| b.is_ascii_digit()))
 }
 
 /// Sets the version number for the VERSION reply. Only the first call counts.

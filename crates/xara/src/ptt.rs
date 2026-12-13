@@ -24,8 +24,15 @@ pub enum PttSpec {
     Vox,
     Rts(String),
     Dtr(String),
-    Cm108 { path: String, gpio: u8 },
-    Cm108Usb { vendor: u16, product: u16, gpio: u8 },
+    Cm108 {
+        path: String,
+        gpio: u8,
+    },
+    Cm108Usb {
+        vendor: u16,
+        product: u16,
+        gpio: u8,
+    },
     Rigctld(String),
     Trusdx,
     /// A tone on the right channel (Hz), for interfaces that key from audio (Digirig Lite)

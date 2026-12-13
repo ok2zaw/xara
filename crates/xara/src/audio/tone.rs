@@ -69,7 +69,10 @@ mod tests {
         let mono: Vec<i16> = (0..96).map(|i| i as i16).collect();
         let mut out = vec![1i16; 192];
         s.fill(&mono, &mut out);
-        assert!(out.chunks(2).enumerate().all(|(i, f)| f[0] == i as i16 && f[1] == 0), "not keyed: silence on the right");
+        assert!(
+            out.chunks(2).enumerate().all(|(i, f)| f[0] == i as i16 && f[1] == 0),
+            "not keyed: silence on the right"
+        );
         set_keyed(true);
         s.fill(&mono, &mut out);
         let right: Vec<i16> = out.chunks(2).map(|f| f[1]).collect();
